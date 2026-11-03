@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog – Painting Wall Painters</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* BLOG LAYOUT */
+.blog-layout{display:flex;gap:56px;padding:88px 8%;align-items:flex-start;background:#fff}
+
+/* MAIN CONTENT */
+.blog-main{flex:2;min-width:0}
+
+/* FILTER TABS */
+.blog-filters{display:flex;gap:0;border-bottom:2px solid var(--off);margin-bottom:48px;overflow-x:auto;flex-wrap:nowrap}
+.filter-btn{background:none;border:none;padding:13px 22px;font-family:var(--font-b);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;transition:color .25s,border-color .25s}
+.filter-btn:hover{color:var(--dark)}
+.filter-btn.active{color:var(--dark);border-bottom-color:var(--gold)}
+
+/* FEATURED POST */
+.featured-post{display:flex;gap:36px;margin-bottom:54px;background:var(--off);border-radius:3px;overflow:hidden;box-shadow:var(--shadow)}
+.featured-post img{width:42%;height:260px;object-fit:cover;flex-shrink:0}
+.featured-post__body{padding:28px 24px;display:flex;flex-direction:column;justify-content:center}
+.post-meta{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.post-cat{background:var(--gold);color:#000;font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:2px;text-transform:uppercase}
+.post-date{font-size:12px;color:var(--muted)}
+.featured-post__body h2{font-family:var(--font-d);font-size:26px;color:var(--dark);margin-bottom:12px;line-height:1.3}
+.featured-post__body p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:18px}
+.read-more{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.5px;display:inline-flex;align-items:center;gap:6px;transition:gap .2s,color .2s}
+.read-more:hover{gap:12px;color:var(--dark)}
+
+/* POST GRID */
+.post-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-bottom:54px}
+.post-card{background:var(--off);border-radius:3px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.post-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.post-card img{width:100%;height:180px;object-fit:cover}
+.post-card__body{padding:20px 18px}
+.post-card__body h3{font-family:var(--font-d);font-size:18px;color:var(--dark);margin-bottom:9px;line-height:1.35}
+.post-card__body p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px}
+
+/* LIST POSTS (small) */
+.post-list-item{display:flex;gap:18px;margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid var(--off);align-items:flex-start}
+.post-list-item img{width:100px;height:74px;object-fit:cover;border-radius:3px;flex-shrink:0}
+.post-list-item h3{font-family:var(--font-d);font-size:16px;color:var(--dark);margin-bottom:6px;line-height:1.35}
+.post-list-item p{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* PAGINATION */
+.pagination{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px}
+.pg-btn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:2px solid var(--off);background:none;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;border-radius:3px;transition:.25s}
+.pg-btn:hover,.pg-btn.active{background:var(--gold);border-color:var(--gold);color:#000}
+
+/* SIDEBAR */
+.blog-sidebar{flex:1;min-width:260px;position:sticky;top:90px}
+.sidebar-widget{background:var(--off);border-radius:3px;padding:28px 24px;margin-bottom:26px;box-shadow:var(--shadow)}
+.sidebar-widget h3{font-family:var(--font-d);font-size:20px;color:var(--dark);margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--gold)}
+.search-bar{display:flex;gap:0;overflow:hidden;border:2px solid #ddd;border-radius:3px}
+.search-bar input{flex:1;padding:12px 14px;border:none;font-family:var(--font-b);font-size:14px;outline:none;background:#fff}
+.search-bar button{background:var(--navy);color:#fff;border:none;padding:12px 16px;cursor:pointer;font-size:16px;transition:background .25s}
+.search-bar button:hover{background:var(--blue)}
+.categories li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e8e4de;font-size:14px}
+.categories li:last-child{border-bottom:none}
+.categories a{color:var(--dark);font-weight:600;transition:color .2s}
+.categories a:hover{color:var(--blue)}
+.cat-count{background:var(--gold);color:#000;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px}
+.recent-post{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+.recent-post img{width:64px;height:50px;object-fit:cover;border-radius:2px;flex-shrink:0}
+.recent-post h4{font-size:14px;color:var(--dark);font-weight:600;line-height:1.35;margin-bottom:4px}
+.recent-post span{font-size:12px;color:var(--muted)}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:#fff;color:var(--dark);font-size:12px;font-weight:600;padding:6px 14px;border-radius:20px;border:1px solid #e2ddd8;cursor:pointer;transition:background .2s,color .2s}
+.tag:hover{background:var(--gold);border-color:var(--gold);color:#000}
+
+/* HIDDEN posts for filter */
+.post-card[data-cat]{transition:opacity .3s,transform .3s}
+.post-card.hidden{display:none}
+
+@media(max-width:900px){
+  .blog-layout{flex-direction:column}
+  .blog-sidebar{position:static;width:100%}
+  .featured-post{flex-direction:column}.featured-post img{width:100%;height:220px}
+  .post-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="top-hdr">
+  <div class="top-hdr__left"><span>📞 <a href="tel:+918919603964" style="color:inherit">+91 8919603964</a> / <a href="tel:+917379213964" style="color:inherit">7379213964</a></span><span>✉ ay0863944@gmail.com</span></div>
+  <div class="site-logo">Painting Wall <em>painters</em></div>
+  <a href="contact.html" class="btn-teal">GET FREE ESTIMATE</a>
+</div>
+<nav class="navbar">
+  <a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="service.html">SERVICES ▾</a><a href="location.html">LOCATIONS ▾</a><a href="blog.html">BLOG</a>
+  <a href="contact.html" class="nav-cta">FREE ESTIMATE</a><button class="hamburger">☰</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero__bc"><a href="index.html"></a><span></span><span></span></div>
+  <h1>Painting <em>Tips &amp; Insights</em></h1>
+  <p>Expert advice, colour guides, DIY tips, and industry news from Hyderabad's most trusted painters.</p>
+</section>
+
+<div class="blog-layout">
+  <!-- MAIN -->
+  <div class="blog-main">
+    <!-- FILTERS -->
+    <div class="blog-filters">
+      <button class="filter-btn active" data-filter="all">All Posts</button>
+      <button class="filter-btn" data-filter="tips">Painting Tips</button>
+      <button class="filter-btn" data-filter="colour">Colour Guides</button>
+      <button class="filter-btn" data-filter="diy">DIY</button>
+      <button class="filter-btn" data-filter="news">News</button>
+    </div>
+
+    <!-- FEATURED -->
+    <div class="featured-post reveal">
+      <img src="images/painter-interior-work.webp" alt="Featured">
+      <div class="featured-post__body">
+        <div class="post-meta"><span class="post-cat">Tips</span><span class="post-date">January 22, 2026</span></div>
+        <h2>How to Avoid Roller Lines When Painting Your Walls</h2>
+        <p>Roller lines are one of the most common painting mistakes homeowners make. Here's exactly how professional painters prevent them — and how you can too.</p>
+        <a href="#" class="read-more">Read Full Article →</a>
+      </div>
+    </div>
+
+    <!-- POST GRID -->
+    <div class="post-grid">
+      <div class="post-card reveal" data-cat="tips"><img src="images/painter-exterior-taping.webp" alt=""><div class="post-card__body"><div class="post-meta"><span class="post-cat">Tips</span><span class="post-date">Jan 14, 2026</span></div><h3>Why Your Paint Is Peeling Off the Wall</h3><p>Moisture, poor prep, cheap paint — we break down the real causes and permanent fixes.</p><a href="#" class="read-more">Read more →</a></div></div>
+      <div class="post-card reveal" data-delay="80" data-cat="colour"><img src="images/house-exterior-colorful.webp" alt=""><div class="post-card__body"><div class="post-meta"><span class="post-cat">Colour</span><span class="post-date">Sep 10, 2025</span></div><h3>Color Blocking to Make Small Apartments Feel Bigger</h3><p>Smart colour strategies our designers use for compact Hyderabad apartments.</p><a href="#" class="read-more">Read more →</a></div></div>
+      <div class="post-card reveal" data-cat="news"><img src="images/commercial-building-paint.webp" alt=""><div class="post-card__body"><div class="post-meta"><span class="post-cat">News</span><span class="post-date">Aug 19, 2025</span></div><h3>How Much Do Painters Charge in Hyderabad in 2026?</h3><p>A transparent breakdown of what painting really costs — by room, finish, and quality level.</p><a href="#" class="read-more">Read more →</a></div></div>
+      <div class="post-card reveal" data-delay="80" data-cat="tips"><img src="images/house-exterior-modern.webp" alt=""><div class="post-card__body"><div class="post-meta"><span class="post-cat">Tips</span><span class="post-date">Jul 3, 2025</span></div><h3>How Long Does Exterior Paint Really Last in Hyderabad?</h3><p>Heat, humidity, and monsoon — what Hyderabad's climate actually does to your exterior paint.</p><a href="#" class="read-more">Read more →</a></div></div>
+      <div class="post-card reveal" data-cat="diy"><img src="images/house-exterior-indian.webp" alt=""><div class="post-card__body"><div class="post-meta"><span class="post-cat">DIY</span><span class="post-date">May 15, 2025</span></div><h3>The Right Way to Prep a Wall Before Painting</h3><p>Skipping prep is the #1 reason paint jobs fail. Here's our professional checklist.</p><a href="#" class="read-more">Read more →</a></div></div>
+      <div class="post-card reveal" data-delay="80" data-cat="colour"><img src="images/house-exterior-luxury.webp" alt=""><div class="post-card__body"><div class="post-meta"><span class="post-cat">Colour</span><span class="post-date">Mar 28, 2025</span></div><h3>2026 Colour Trends for Indian Homes</h3><p>Terracotta, warm whites, deep blues — the colours dominating Indian interior design this year.</p><a href="#" class="read-more">Read more →</a></div></div>
+    </div>
+
+    <!-- MORE POSTS LIST -->
+    <div class="sec-label"><span class="lsq"></span>MORE ARTICLES</div>
+    <div style="margin-bottom:44px">
+      <div class="post-list-item reveal"><img src="images/team-painters-working.webp" alt=""><div><div class="post-meta" style="margin-bottom:6px"><span class="post-cat">Tips</span><span class="post-date" style="margin-left:8px">Feb 5, 2025</span></div><h3>When to Repaint vs Repair: A Homeowner's Guide</h3><p>Not every wall needs a full repaint. We help you decide which approach makes financial sense.</p></div></div>
+      <div class="post-list-item reveal"><img src="images/team-member-ravi.jpg" alt=""><div><div class="post-meta" style="margin-bottom:6px"><span class="post-cat">DIY</span><span class="post-date" style="margin-left:8px">Jan 10, 2025</span></div><h3>How to Choose Between Emulsion and Enamel Paint</h3><p>The difference matters more than you think — especially for kitchens and bathrooms.</p></div></div>
+      <div class="post-list-item reveal"><img src="images/painter-interior-work.webp" alt=""><div><div class="post-meta" style="margin-bottom:6px"><span class="post-cat">News</span><span class="post-date" style="margin-left:8px">Dec 1, 2024</span></div><h3>Asian Paints vs Berger vs Dulux — Which is Best for Hyderabad Homes?</h3><p>An unbiased comparison of the three leading paint brands available in Hyderabad.</p></div></div>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <button class="pg-btn active">1</button>
+      <button class="pg-btn">2</button>
+      <button class="pg-btn">3</button>
+      <button class="pg-btn">›</button>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="blog-sidebar">
+    <div class="sidebar-widget">
+      <h3>Search</h3>
+      <div class="search-bar"><input type="text" placeholder="Search articles…"><button>🔍</button></div>
+    </div>
+    <div class="sidebar-widget">
+      <h3>Categories</h3>
+      <ul class="categories">
+        <li><a href="#">Painting Tips</a><span class="cat-count">8</span></li>
+        <li><a href="#">Colour Guides</a><span class="cat-count">5</span></li>
+        <li><a href="#">DIY</a><span class="cat-count">6</span></li>
+        <li><a href="#">News &amp; Pricing</a><span class="cat-count">4</span></li>
+        <li><a href="#">Before &amp; After</a><span class="cat-count">3</span></li>
+      </ul>
+    </div>
+    <div class="sidebar-widget">
+      <h3>Recent Posts</h3>
+      <div class="recent-post"><img src="images/painter-interior-work.webp" alt=""><div><h4>How to Avoid Roller Lines</h4><span>Jan 22, 2026</span></div></div>
+      <div class="recent-post"><img src="images/painter-exterior-taping.webp" alt=""><div><h4>Why Your Paint Is Peeling</h4><span>Jan 14, 2026</span></div></div>
+      <div class="recent-post"><img src="images/house-exterior-colorful.webp" alt=""><div><h4>Color Blocking for Small Rooms</h4><span>Sep 10, 2025</span></div></div>
+    </div>
+    <div class="sidebar-widget">
+      <h3>Tags</h3>
+      <div class="tag-cloud">
+        <span class="tag">Interior</span><span class="tag">Exterior</span><span class="tag">DIY</span><span class="tag">Colour</span><span class="tag">Hyderabad</span><span class="tag">Tips</span><span class="tag">Pricing</span><span class="tag">Wallpaper</span><span class="tag">Trends</span>
+      </div>
+    </div>
+    <div class="sidebar-widget" style="background:var(--navy);color:#fff">
+      <h3 style="color:#fff;border-color:var(--gold)">Get a Free Quote</h3>
+      <p style="font-size:14px;color:rgba(255,255,255,.7);margin-bottom:20px;line-height:1.65">Ready to repaint? Get a no-obligation estimate from our team today.</p>
+      <a href="contact.html" class="btn-gold" style="width:100%;text-align:center;display:block">CONTACT US</a>
+    </div>
+  </aside>
+</div>
+
+<footer class="footer">
+  <div class="footer__wrap">
+    <div class="footer__col"><div class="footer__logo">Painting Wall <em>painters</em></div><h4>Professional Hyderabad City Painters</h4><p>Quality painting services in Hyderabad and beyond.</p></div>
+    <div class="footer__col"><h3>Contact Info</h3><ul><li>📍 Lal Bazar, Tirumalagiri, Secunderabad</li><li>📞 <a href="tel:+918919603964" style="color:inherit">+91 8919603964</a> / <a href="tel:+917379213964" style="color:inherit">+91 7379213964</a></li><li>✉ <a href="mailto:ay0863944@gmail.com" style="color:inherit">ay0863944@gmail.com</a></li></ul><div class="social-icons"><a href="https://m.facebook.com/profile.php?id=100068672161995" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/ay0863944" target="_blank" rel="noopener" aria-label="Instagram">in</a><a href="https://www.youtube.com/@AnoopYadav-f2b" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://in.linkedin.com/in/anoop-yadav-0892983b4" target="_blank" rel="noopener" aria-label="LinkedIn">Li</a><a href="https://wa.me/917379213964" target="_blank" rel="noopener" aria-label="WhatsApp" style="background:#25d366">W</a></div></div>
+    <div class="footer__col"><h3>Services</h3><ul><li><a href="service.html">Interior Painting</a></li><li><a href="service.html">Exterior Painting</a></li><li><a href="service.html">Commercial</a></li><li><a href="service.html">Wallpapering</a></li></ul></div>
+    <div class="footer__col"><h3>Quick Links</h3><ul><li><a href="about.html">About</a></li><li><a href="location.html">Locations</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="footer__bottom">&copy; 2026 Painting Wall Painters. All rights reserved.</div>
+</footer>
+<button class="btt">↑</button>
+<script src="shared.js"></script>
+<script>
+// Filter
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter=btn.dataset.filter;
+    document.querySelectorAll('.post-card[data-cat]').forEach(card=>{
+      card.classList.toggle('hidden',filter!=='all'&&card.dataset.cat!==filter);
+    });
+  });
+});
+// Search
+document.querySelector('.search-bar button').addEventListener('click',()=>{
+  const q=document.querySelector('.search-bar input').value.trim().toLowerCase();
+  if(!q)return;
+  document.querySelectorAll('.post-card[data-cat]').forEach(card=>{
+    const text=card.querySelector('h3').textContent.toLowerCase();
+    card.classList.toggle('hidden',!text.includes(q));
+  });
+});
+// Pagination
+document.querySelectorAll('.pg-btn').forEach(b=>{
+  b.addEventListener('click',()=>{document.querySelectorAll('.pg-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+});
+</script>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/917379213964?text=Hi%20Painting%20Wall%2C%20I%20need%20a%20free%20estimate%20for%20painting%20services."
+   class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp us" title="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 0C5.373 0 0 5.373 0 12c0 2.117.554 4.105 1.523 5.827L0 24l6.338-1.507A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zm.001 21.818a9.823 9.823 0 01-5.002-1.366l-.359-.214-3.762.894.954-3.668-.233-.376A9.821 9.821 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+</a>
+<style>
+.wa-float{position:fixed;bottom:85px;right:28px;z-index:998;width:52px;height:52px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s,box-shadow .3s;text-decoration:none}
+.wa-float:hover{transform:scale(1.12);box-shadow:0 6px 28px rgba(37,211,102,.55)}
+</style>
+</body></html>

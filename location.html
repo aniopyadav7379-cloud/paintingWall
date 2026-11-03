@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locations – Painting Wall Painters</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* LOCATION GRID */
+.locations{padding:88px 8%;background:#fff}
+.loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.loc-card{background:var(--off);border-radius:3px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s;cursor:pointer}
+.loc-card:hover,.loc-card.active{transform:translateY(-6px);box-shadow:var(--shadow-lg);outline:2px solid var(--gold)}
+.loc-card__img{position:relative;height:200px;overflow:hidden}
+.loc-card__img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.loc-card:hover .loc-card__img img{transform:scale(1.07)}
+.loc-card__badge{position:absolute;top:14px;left:14px;background:var(--gold);color:#000;font-size:11px;font-weight:700;letter-spacing:1px;padding:4px 12px;border-radius:2px;text-transform:uppercase}
+.loc-card__body{padding:22px 20px}
+.loc-card__body h3{font-family:var(--font-d);font-size:20px;color:var(--dark);margin-bottom:8px}
+.loc-card__body p{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:14px}
+.loc-meta{display:flex;gap:16px;flex-wrap:wrap}
+.loc-meta span{font-size:12px;color:var(--blue);font-weight:600;display:flex;align-items:center;gap:5px}
+
+/* LOCATION DETAIL */
+.loc-detail{padding:0 8% 96px;background:#fff;display:none}
+.loc-detail.show{display:block}
+.loc-detail__inner{display:flex;gap:64px;align-items:flex-start;flex-wrap:wrap}
+.loc-detail__map{flex:1;min-width:280px}
+.loc-detail__map iframe{width:100%;height:380px;border:none;border-radius:3px;box-shadow:var(--shadow)}
+.loc-detail__info{flex:1;min-width:280px}
+.loc-detail__info h2{font-family:var(--font-d);font-size:34px;color:var(--dark);margin-bottom:16px}
+.loc-detail__info p{font-size:15px;color:var(--muted);line-height:1.78;margin-bottom:22px}
+.loc-info-list li{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;font-size:14px;color:#444}
+.loc-info-list li strong{color:var(--dark);font-weight:600;min-width:90px;flex-shrink:0}
+.areas-served{margin:28px 0}
+.areas-served h4{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:12px;letter-spacing:.5px;text-transform:uppercase}
+.area-tags{display:flex;flex-wrap:wrap;gap:8px}
+.area-tag{background:var(--cream);color:var(--dark);font-size:13px;font-weight:600;padding:6px 14px;border-radius:20px;border:1px solid #e2ddd8}
+
+/* MAP SECTION */
+.map-section{padding:0 8% 96px;background:#fff}
+.map-section h2{font-family:var(--font-d);font-size:34px;color:var(--dark);margin-bottom:32px}
+.map-wrap{position:relative;height:460px;background:var(--cream);border-radius:4px;overflow:hidden;box-shadow:var(--shadow)}
+.map-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#dbe8f0,#c8d8e8)}
+.map-placeholder h3{font-family:var(--font-d);font-size:28px;color:var(--dark);margin-bottom:12px}
+.map-placeholder p{font-size:15px;color:var(--muted);margin-bottom:24px}
+/* Pins on map */
+.map-pins{position:relative;width:100%;max-width:700px;height:300px}
+.pin{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .2s}
+.pin:hover{transform:scale(1.15)}
+.pin-dot{width:18px;height:18px;background:var(--gold);border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.pin-label{font-size:11px;font-weight:700;color:var(--navy);background:#fff;padding:3px 8px;border-radius:10px;margin-top:5px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+
+/* SERVICE AREAS TABLE */
+.areas-table{padding:0 8% 96px;background:var(--cream)}
+.areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.area-col h3{font-family:var(--font-d);font-size:20px;color:var(--dark);margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--gold)}
+.area-col ul li{font-size:14px;color:var(--muted);padding:7px 0;border-bottom:1px solid #e8e4de;display:flex;align-items:center;gap:8px}
+.area-col ul li::before{content:'📍';font-size:12px}
+
+/* WHY LOCAL */
+.why-local{padding:96px 8%;background:#fff}
+.why-local-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.wl-card{background:var(--off);padding:40px 30px;border-radius:3px;border-top:4px solid var(--gold);transition:transform .3s,box-shadow .3s}
+.wl-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.wl-icon{font-size:36px;margin-bottom:16px}
+.wl-card h3{font-family:var(--font-d);font-size:20px;color:var(--dark);margin-bottom:12px}
+.wl-card p{font-size:14px;color:var(--muted);line-height:1.7}
+
+@media(max-width:900px){
+  .loc-grid,.why-local-grid{grid-template-columns:1fr}
+  .loc-detail__inner{flex-direction:column}
+  .areas-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.areas-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top-hdr">
+  <div class="top-hdr__left"><span>📞 <a href="tel:+918919603964" style="color:inherit">+91 8919603964</a> / <a href="tel:+917379213964" style="color:inherit">7379213964</a></span><span>✉ ay0863944@gmail.com</span></div>
+  <div class="site-logo">Painting Wall <em>painters</em></div>
+  <a href="contact.html" class="btn-teal">GET FREE ESTIMATE</a>
+</div>
+<nav class="navbar">
+  <a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="service.html">SERVICES ▾</a><a href="location.html">LOCATIONS ▾</a><a href="blog.html">BLOG</a>
+  <a href="contact.html" class="nav-cta">FREE ESTIMATE</a><button class="hamburger">☰</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero__bc"><a href="index.html"></a><span></span><span></span></div>
+  <h1>Serving <em>All of Hyderabad</em></h1>
+  <p>From Secunderabad to Gachibowli — Painting Wall Painters covers every major neighbourhood in the city.</p>
+</section>
+
+<!-- LOCATION CARDS -->
+<section class="locations">
+  <div class="sec-label"><span class="lsq"></span>OUR LOCATIONS</div>
+  <h2 class="sec-title" style="margin-bottom:14px">Find Us Near You</h2>
+  <div class="divline"><span></span><span class="di">🖌</span><span></span></div>
+  <div class="loc-grid">
+    <div class="loc-card reveal" data-loc="secunderabad"><div class="loc-card__img"><img src="images/team-painters-working.webp" alt="Secunderabad"><span class="loc-card__badge">HQ</span></div><div class="loc-card__body"><h3>Secunderabad</h3><p>Our headquarters and primary base of operations, serving the twin city area with a full team on standby.</p><div class="loc-meta"><span>📍 Tirumalagiri</span><span>⭐ 5-Star Rated</span></div></div></div>
+    <div class="loc-card reveal" data-delay="80" data-loc="banjara"><div class="loc-card__img"><img src="images/painter-interior-work.webp" alt="Banjara Hills"></div><div class="loc-card__body"><h3>Banjara Hills</h3><p>Premium residential painting services for the upscale homes and villas of Banjara Hills.</p><div class="loc-meta"><span>📍 Roads 1–12</span><span>🏠 Residential</span></div></div></div>
+    <div class="loc-card reveal" data-delay="160" data-loc="jubilee"><div class="loc-card__img"><img src="images/painter-exterior-taping.webp" alt="Jubilee Hills"></div><div class="loc-card__body"><h3>Jubilee Hills</h3><p>High-end interior and exterior painting for residences and commercial spaces in Jubilee Hills.</p><div class="loc-meta"><span>📍 Film Nagar Area</span><span>🏢 Residential &amp; Commercial</span></div></div></div>
+    <div class="loc-card reveal" data-delay="0" data-loc="gachibowli"><div class="loc-card__img"><img src="images/commercial-building-paint.webp" alt="Gachibowli"></div><div class="loc-card__body"><h3>Gachibowli</h3><p>Office and commercial painting for Hyderabad's IT corridor — minimal downtime, maximum impact.</p><div class="loc-meta"><span>📍 IT Hub</span><span>🏢 Commercial Focus</span></div></div></div>
+    <div class="loc-card reveal" data-delay="80" data-loc="hitech"><div class="loc-card__img"><img src="images/house-exterior-luxury.webp" alt="Hitech City"></div><div class="loc-card__body"><h3>Hitech City</h3><p>Corporate painting services for Hyderabad's tech hub — we work around your office hours.</p><div class="loc-meta"><span>📍 Madhapur</span><span>💼 Corporate</span></div></div></div>
+    <div class="loc-card reveal" data-delay="160" data-loc="kondapur"><div class="loc-card__img"><img src="images/house-exterior-indian.webp" alt="Kondapur"></div><div class="loc-card__body"><h3>Kondapur</h3><p>Fast, affordable apartment and villa painting for the rapidly growing Kondapur residential belt.</p><div class="loc-meta"><span>📍 West Hyderabad</span><span>🏠 Apartments</span></div></div></div>
+  </div>
+</section>
+
+<!-- LOCATION DETAIL PANEL -->
+<section class="loc-detail" id="locDetail">
+  <div class="sec-label"><span class="lsq"></span>LOCATION DETAILS</div>
+  <div class="loc-detail__inner">
+    <div class="loc-detail__map">
+      <iframe id="locMap" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30446.46!2d78.50!3d17.44!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9153f5!2sSecunderabad!5e0!3m2!1sen!2sin!4v1" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+    <div class="loc-detail__info">
+      <h2 id="locName">Secunderabad</h2>
+      <p id="locDesc">Our headquarters serving the twin city area with expert painting services.</p>
+      <ul class="loc-info-list">
+        <li><strong>Address</strong><span id="locAddress">Lal Bazar, Tirumalagiri, Secunderabad, Telangana</span></li>
+        <li><strong>Phone</strong><span>(+91) 8919603964</span></li>
+        <li><strong>Hours</strong><span>Mon–Sat: 8:00 AM – 7:00 PM</span></li>
+        <li><strong>Services</strong><span id="locServices">All painting services available</span></li>
+      </ul>
+      <div class="areas-served"><h4>Areas Covered</h4><div class="area-tags" id="locAreas"></div></div>
+      <a href="contact.html" class="btn-gold">GET A FREE ESTIMATE HERE</a>
+    </div>
+  </div>
+</section>
+
+<!-- AREA TABLE -->
+<section class="areas-table">
+  <div class="sec-label c"><span class="lsq"></span>ALL SERVICE AREAS</div>
+  <h2 class="sec-title c">Where We Work</h2>
+  <div class="divline c"><span></span><span class="di">🖌</span><span></span></div>
+  <div class="areas-grid">
+    <div class="area-col reveal"><h3>Central HYD</h3><ul><li>Secunderabad</li><li>Begumpet</li><li>Trimulgherry</li><li>Marredpally</li><li>Tarnaka</li></ul></div>
+    <div class="area-col reveal" data-delay="80"><h3>West HYD</h3><ul><li>Banjara Hills</li><li>Jubilee Hills</li><li>Madhapur</li><li>Gachibowli</li><li>Kondapur</li></ul></div>
+    <div class="area-col reveal" data-delay="160"><h3>East HYD</h3><ul><li>LB Nagar</li><li>Hayathnagar</li><li>Uppal</li><li>Dilsukhnagar</li><li>Kothapet</li></ul></div>
+    <div class="area-col reveal" data-delay="240"><h3>North HYD</h3><ul><li>Kompally</li><li>Alwal</li><li>Bowenpally</li><li>Malkajgiri</li><li>Yapral</li></ul></div>
+  </div>
+</section>
+
+<!-- WHY LOCAL -->
+<section class="why-local">
+  <div class="sec-label c"><span class="lsq"></span>LOCAL EXPERTISE</div>
+  <h2 class="sec-title c">Why Local Matters</h2>
+  <div class="divline c"><span></span><span class="di">🖌</span><span></span></div>
+  <div class="why-local-grid">
+    <div class="wl-card reveal"><div class="wl-icon">🌡</div><h3>Hyderabad Climate Know-How</h3><p>We understand the local heat, humidity, and monsoon — and choose paints and prep methods that stand up to it all.</p></div>
+    <div class="wl-card reveal" data-delay="100"><div class="wl-icon">⚡</div><h3>Fast Local Response</h3><p>Same-day estimates and quick mobilisation — because we're already in your neighbourhood.</p></div>
+    <div class="wl-card reveal" data-delay="200"><div class="wl-icon">🤝</div><h3>Community Trusted</h3><p>Thousands of happy clients across Hyderabad — word of mouth is our strongest endorsement.</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__wrap">
+    <div class="footer__col"><div class="footer__logo">Painting Wall <em>painters</em></div><h4>Professional Hyderabad City Painters</h4><p>Quality painting services in Hyderabad and beyond.</p></div>
+    <div class="footer__col"><h3>Contact Info</h3><ul><li>📍 Lal Bazar, Tirumalagiri, Secunderabad</li><li>📞 <a href="tel:+918919603964" style="color:inherit">+91 8919603964</a> / <a href="tel:+917379213964" style="color:inherit">+91 7379213964</a></li><li>✉ <a href="mailto:ay0863944@gmail.com" style="color:inherit">ay0863944@gmail.com</a></li></ul><div class="social-icons"><a href="https://m.facebook.com/profile.php?id=100068672161995" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/ay0863944" target="_blank" rel="noopener" aria-label="Instagram">in</a><a href="https://www.youtube.com/@AnoopYadav-f2b" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://in.linkedin.com/in/anoop-yadav-0892983b4" target="_blank" rel="noopener" aria-label="LinkedIn">Li</a><a href="https://wa.me/917379213964" target="_blank" rel="noopener" aria-label="WhatsApp" style="background:#25d366">W</a></div></div>
+    <div class="footer__col"><h3>Service Areas</h3><ul><li>Secunderabad</li><li>Banjara Hills</li><li>Jubilee Hills</li><li>Gachibowli</li><li>Hitech City</li></ul></div>
+    <div class="footer__col"><h3>Quick Links</h3><ul><li><a href="about.html">About</a></li><li><a href="service.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="footer__bottom">&copy; 2026 Painting Wall Painters. All rights reserved.</div>
+</footer>
+<button class="btt">↑</button>
+<script src="shared.js"></script>
+<script>
+const locData={
+  secunderabad:{name:'Secunderabad',desc:'Our headquarters serving the twin city area with a full team on standby.',address:'Lal Bazar, Tirumalagiri, Secunderabad, Telangana',services:'All services — residential, commercial, wallpapering',areas:['Tirumalagiri','Marredpally','Begumpet','Trimulgherry','Tarnaka','Bowenpally'],map:'!1m18!1m12!1m3!1d30446.46!2d78.50!3d17.44!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9153f5!2sSecunderabad!5e0'},
+  banjara:{name:'Banjara Hills',desc:'Premium residential painting for upscale homes and villas across Banjara Hills.',address:'Roads 1–12, Banjara Hills, Hyderabad',services:'Residential interior & exterior painting',areas:['Road No. 1','Road No. 2','Road No. 10','Road No. 12','Jubilee Hills Border'],map:'!1m18!1m12!1m3!1d30446.46!2d78.44!3d17.43!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb97!2sBanjara+Hills!5e0'},
+  jubilee:{name:'Jubilee Hills',desc:'High-end painting for residences and commercial spaces in Jubilee Hills.',address:'Jubilee Hills, Hyderabad, Telangana',services:'Luxury residential & commercial painting',areas:['Jubilee Hills','Film Nagar','Road No. 36','Road No. 45','Madhapur Border'],map:'!1m18!1m12!1m3!1d30446.46!2d78.41!3d17.43!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9153!2sJubilee+Hills!5e0'},
+  gachibowli:{name:'Gachibowli',desc:'Office and commercial painting for Hyderabad\'s IT corridor.',address:'Gachibowli, Hyderabad, Telangana',services:'Commercial, office & corporate painting',areas:['Gachibowli','Financial District','Nanakramguda','Puppalaguda','ISB Road'],map:'!1m18!1m12!1m3!1d30446.46!2d78.36!3d17.44!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93!2sGachibowli!5e0'},
+  hitech:{name:'Hitech City',desc:'Corporate painting for Hyderabad\'s tech hub — flexible scheduling around your office hours.',address:'Madhapur, Hitech City, Hyderabad',services:'Corporate, office & large commercial',areas:['Madhapur','Raidurg','Kondapur Border','Cyberabad','HITEC City Phase 1 & 2'],map:'!1m18!1m12!1m3!1d30446.46!2d78.38!3d17.45!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91!2sHitech+City!5e0'},
+  kondapur:{name:'Kondapur',desc:'Fast, affordable apartment and villa painting for Kondapur\'s growing residential belt.',address:'Kondapur, Hyderabad, Telangana',services:'Apartment, villa & residential painting',areas:['Kondapur','Kothaguda','Sri Nagar Colony','Ayyappa Society','Miyapur Road'],map:'!1m18!1m12!1m3!1d30446.46!2d78.35!3d17.47!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb90!2sKondapur!5e0'}
+};
+document.querySelectorAll('.loc-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const key=card.dataset.loc;
+    const d=locData[key];
+    const det=document.getElementById('locDetail');
+    document.getElementById('locName').textContent=d.name;
+    document.getElementById('locDesc').textContent=d.desc;
+    document.getElementById('locAddress').textContent=d.address;
+    document.getElementById('locServices').textContent=d.services;
+    const areasEl=document.getElementById('locAreas');
+    areasEl.innerHTML=d.areas.map(a=>`<span class="area-tag">${a}</span>`).join('');
+    document.getElementById('locMap').src=`https://www.google.com/maps/embed?pb=${d.map}!2m2!1sen!2sin!4v1`;
+    document.querySelectorAll('.loc-card').forEach(c=>c.classList.remove('active'));
+    card.classList.add('active');
+    det.classList.add('show');
+    setTimeout(()=>det.scrollIntoView({behavior:'smooth',block:'start'}),100);
+  });
+});
+</script>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/917379213964?text=Hi%20Painting%20Wall%2C%20I%20need%20a%20free%20estimate%20for%20painting%20services."
+   class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp us" title="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 0C5.373 0 0 5.373 0 12c0 2.117.554 4.105 1.523 5.827L0 24l6.338-1.507A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zm.001 21.818a9.823 9.823 0 01-5.002-1.366l-.359-.214-3.762.894.954-3.668-.233-.376A9.821 9.821 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+</a>
+<style>
+.wa-float{position:fixed;bottom:85px;right:28px;z-index:998;width:52px;height:52px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s,box-shadow .3s;text-decoration:none}
+.wa-float:hover{transform:scale(1.12);box-shadow:0 6px 28px rgba(37,211,102,.55)}
+</style>
+</body></html>

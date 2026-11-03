@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Us – Painting Wall Painters</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* INTRO */
+.intro{display:flex;gap:72px;padding:96px 8%;align-items:center;background:#fff}
+.intro__imgs{flex:1;position:relative;min-height:460px}
+.intro__main{width:78%;height:440px;object-fit:cover;box-shadow:10px 10px 0 var(--gold)}
+.intro__sm{position:absolute;bottom:-28px;right:0;width:42%;height:170px;object-fit:cover;border:5px solid #fff;box-shadow:var(--shadow-lg)}
+.intro__pill{position:absolute;top:26px;right:14px;background:var(--navy);color:#fff;padding:14px 20px;border-left:4px solid var(--gold)}
+.intro__pill strong{font-family:var(--font-d);font-size:28px;color:var(--gold);display:block;line-height:1}
+.intro__pill span{font-size:12px;letter-spacing:.5px}
+.intro__content{flex:1}
+.intro__content h2{font-family:var(--font-d);font-size:38px;color:var(--dark);margin-bottom:26px;line-height:1.25}
+.intro__content h2 em{font-style:italic;color:var(--blue)}
+.intro__content p{font-size:15px;color:var(--muted);line-height:1.78;margin-bottom:16px}
+.check-list li{position:relative;padding-left:34px;margin-bottom:13px;font-size:15px;color:#444}
+.check-list li::before{content:'✔';position:absolute;left:0;top:0;background:var(--blue);color:#fff;width:21px;height:21px;border-radius:50%;font-size:10px;display:flex;align-items:center;justify-content:center}
+
+/* STATS */
+.stats-band{background:var(--navy);padding:54px 8%;display:flex;gap:0;justify-content:center;flex-wrap:wrap}
+.stat-item{flex:1;min-width:160px;text-align:center;padding:20px;border-right:1px solid rgba(255,255,255,.08)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:var(--font-d);font-size:50px;font-weight:800;color:var(--gold);display:block;line-height:1;margin-bottom:8px}
+.stat-label{font-size:12px;color:rgba(255,255,255,.55);letter-spacing:1px;text-transform:uppercase}
+
+/* TIMELINE */
+.story{padding:96px 8%;background:var(--cream);text-align:center}
+.timeline{max-width:860px;margin:0 auto;position:relative;padding:10px 0}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:#ddd;transform:translateX(-50%)}
+.tl-item{display:flex;justify-content:flex-end;padding-right:calc(50% + 38px);margin-bottom:48px;position:relative;opacity:0;transform:translateX(-28px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.tl-item[data-side="right"]{justify-content:flex-start;padding-right:0;padding-left:calc(50% + 38px);transform:translateX(28px)}
+.tl-item.visible{opacity:1;transform:translateX(0)}
+.tl-card{background:#fff;padding:26px 28px;border-radius:3px;box-shadow:var(--shadow);max-width:330px;text-align:left;border-top:3px solid var(--gold)}
+.tl-year{display:inline-block;background:var(--navy);color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1px;padding:3px 10px;margin-bottom:10px;border-radius:2px}
+.tl-card h3{font-family:var(--font-d);font-size:19px;color:var(--dark);margin-bottom:8px}
+.tl-card p{font-size:13px;color:var(--muted);line-height:1.7}
+.tl-dot{position:absolute;left:50%;top:26px;width:15px;height:15px;background:var(--gold);border:3px solid #fff;border-radius:50%;transform:translateX(-50%);box-shadow:0 0 0 3px var(--gold);z-index:1}
+
+/* VALUES */
+.values{padding:96px 8%;background:#fff}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.val-card{background:var(--off);padding:44px 30px;border-top:4px solid var(--gold);border-radius:3px;transition:box-shadow .3s,transform .3s}
+.val-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.val-icon{font-size:38px;margin-bottom:18px}
+.val-card h3{font-family:var(--font-d);font-size:20px;color:var(--dark);margin-bottom:12px}
+.val-card p{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* TEAM */
+.team{padding:96px 8%;background:var(--cream)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.team-card{opacity:0;transform:translateY(22px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.team-card.visible{opacity:1;transform:translateY(0)}
+.team-card__wrap{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:3/4}
+.team-card__wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.team-card:hover .team-card__wrap img{transform:scale(1.06)}
+.team-overlay{position:absolute;inset:0;background:rgba(6,41,61,.8);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .4s;font-style:italic;font-size:14px;text-align:center;line-height:1.6}
+.team-card:hover .team-overlay{opacity:1}
+.team-card h4{font-family:var(--font-d);font-size:18px;color:var(--dark);margin:14px 0 3px}
+.team-card span{font-size:13px;color:var(--muted)}
+
+/* CTA */
+.about-cta{background:var(--blue);padding:88px 8%;position:relative;overflow:hidden}
+.about-cta::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.05)}
+.about-cta__inner{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.about-cta h2{font-family:var(--font-d);font-size:40px;color:#fff;line-height:1.25}
+.about-cta h2 em{color:var(--gold);font-style:italic}
+.about-cta p{font-size:16px;color:rgba(255,255,255,.72);margin-top:12px}
+.about-cta__btns{display:flex;gap:16px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .intro{flex-direction:column}.intro__imgs{width:100%;min-height:300px}
+  .timeline::before{left:20px}.tl-item,.tl-item[data-side="right"]{padding:0 0 0 50px;justify-content:flex-start;transform:none}
+  .tl-dot{left:20px}
+  .values-grid,.team-grid{grid-template-columns:1fr 1fr}
+  .about-cta__inner{flex-direction:column;text-align:center}.about-cta__btns{justify-content:center}
+}
+@media(max-width:560px){.values-grid,.team-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="top-hdr">
+  <div class="top-hdr__left"><span>📞 <a href="tel:+918919603964" style="color:inherit">+91 8919603964</a> / <a href="tel:+917379213964" style="color:inherit">7379213964</a></span><span>✉ ay0863944@gmail.com</span></div>
+  <div class="site-logo">Painting Wall <em>painters</em></div>
+  <a href="contact.html" class="btn-teal">GET FREE ESTIMATE</a>
+</div>
+<nav class="navbar">
+  <a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="service.html">SERVICES ▾</a><a href="location.html">LOCATIONS ▾</a><a href="blog.html">BLOG</a>
+  <a href="contact.html" class="nav-cta">FREE ESTIMATE</a><button class="hamburger">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="page-hero__bc"><a href="index.html"></a><span></span><span></span></div>
+  <h1>The Art of <em>Perfect</em> Painting</h1>
+  <p>Hyderabad's most trusted painting company — built on craftsmanship, transparency, and results that last.</p>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro__imgs">
+    <img class="intro__main reveal" src="images/painter-interior-work.webp" alt="Painter">
+    <img class="intro__sm reveal" data-delay="150" src="images/team-painters-working.webp" alt="Team">
+    <div class="intro__pill"><strong data-count="350" data-suffix="+">0+</strong><span>Projects Done</span></div>
+  </div>
+  <div class="intro__content">
+    <div class="sec-label"><span class="lsq"></span>WHO WE ARE</div>
+    <h2 class="reveal">Clients love our service<br><em>because we care.</em></h2>
+    <div class="divline"><span></span><span class="di">🖌</span><span></span></div>
+    <p>Founded in Hyderabad, Painting Wall Painters has spent over a decade transforming residential and commercial spaces. We believe a great paint job is more than colour on a wall — it's a statement about who you are.</p>
+    <p>Every project begins with listening. We learn your vision, evaluate the space, and craft a plan before a single brush is lifted.</p>
+    <ul class="check-list" style="margin:26px 0 36px">
+      <li>High-quality finishes and attention to detail</li>
+      <li>Commitment to completing every project on time</li>
+      <li>Reachable via call, text &amp; email — always</li>
+      <li>100% satisfaction guarantee on every job</li>
+      <li>Fully licensed, insured &amp; background-checked team</li>
+    </ul>
+    <a href="contact.html" class="btn-gold">GET A FREE ESTIMATE</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat-item"><span class="stat-num" data-count="350" data-suffix="+">0+</span><div class="stat-label">Projects Completed</div></div>
+  <div class="stat-item"><span class="stat-num" data-count="12" data-suffix="+">0+</span><div class="stat-label">Years in Business</div></div>
+  <div class="stat-item"><span class="stat-num" data-count="98" data-suffix="%">0%</span><div class="stat-label">Client Satisfaction</div></div>
+  <div class="stat-item"><span class="stat-num" data-count="40" data-suffix="+">0+</span><div class="stat-label">Expert Painters</div></div>
+</div>
+
+<!-- TIMELINE -->
+<section class="story">
+  <div class="sec-label c"><span class="lsq"></span>OUR STORY</div>
+  <h2 class="sec-title c">How We Got Here</h2>
+  <div class="divline c"><span></span><span class="di">🖌</span><span></span></div>
+  <div class="timeline">
+    <div class="tl-item" data-side="left"><div class="tl-card"><span class="tl-year">2012</span><h3>Humble Beginnings</h3><p>Started with two painters and a commitment to quality that our first client still talks about today.</p></div><div class="tl-dot"></div></div>
+    <div class="tl-item" data-side="right"><div class="tl-card"><span class="tl-year">2015</span><h3>First Commercial Contract</h3><p>Landed our first major commercial project — a 12-floor office tower in Secunderabad.</p></div><div class="tl-dot"></div></div>
+    <div class="tl-item" data-side="left"><div class="tl-card"><span class="tl-year">2018</span><h3>Team of 20+</h3><p>Grew to a full team of skilled craftsmen and launched our dedicated wallpapering division.</p></div><div class="tl-dot"></div></div>
+    <div class="tl-item" data-side="right"><div class="tl-card"><span class="tl-year">2022</span><h3>5-Star Recognition</h3><p>Consistently rated 5 stars across Google, Justdial, and Sulekha — two years running.</p></div><div class="tl-dot"></div></div>
+    <div class="tl-item" data-side="left"><div class="tl-card"><span class="tl-year">Today</span><h3>350+ Projects Strong</h3><p>40+ professionals serving residential, commercial, and industrial clients across Hyderabad.</p></div><div class="tl-dot"></div></div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="sec-label c"><span class="lsq"></span>WHAT DRIVES US</div>
+  <h2 class="sec-title c">Our Core Values</h2>
+  <div class="divline c"><span></span><span class="di">🖌</span><span></span></div>
+  <div class="values-grid">
+    <div class="val-card reveal" data-delay="0"><div class="val-icon">🎨</div><h3>Craftsmanship</h3><p>Every stroke matters. Premium paints and proven techniques deliver flawless, lasting finishes every time.</p></div>
+    <div class="val-card reveal" data-delay="100"><div class="val-icon">🤝</div><h3>Integrity</h3><p>No hidden fees. We give you a detailed quote upfront and stick to it — your trust matters most.</p></div>
+    <div class="val-card reveal" data-delay="200"><div class="val-icon">⏱</div><h3>Reliability</h3><p>We show up on time, finish on schedule, and leave your space cleaner than we found it.</p></div>
+    <div class="val-card reveal" data-delay="300"><div class="val-icon">💬</div><h3>Communication</h3><p>From estimate to final walkthrough, you're kept informed at every step of your project.</p></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="sec-label c"><span class="lsq"></span>MEET THE TEAM</div>
+  <h2 class="sec-title c">The People Behind the Brush</h2>
+  <div class="divline c"><span></span><span class="di">🖌</span><span></span></div>
+  <div class="team-grid">
+    <div class="team-card reveal" data-delay="0"><div class="team-card__wrap"><img src="images/team-member-suresh.jpg" alt="Mr Ramesh Yadav"><div class="team-overlay">"Quality is not an act, it's a habit."</div></div><h4>Mr Ramesh Yadav</h4><span>Founder &amp; Head Painter</span></div>
+    <div class="team-card reveal" data-delay="100"><div class="team-card__wrap"><img src="images/team-member-priya.jpg" alt="Jyothi Yadav"><div class="team-overlay">"Every wall tells a story — we help you write it beautifully."</div></div><h4>Jyothi Yadav</h4><span>Design Consultant</span></div>
+    <div class="team-card reveal" data-delay="200"><div class="team-card__wrap"><img src="images/team-member-anoop.jpg" alt="Mr Umesh Gupta"><div class="team-overlay">"Precision and patience produce perfection."</div></div><h4>Mr Umesh Gupta</h4><span>Senior Project Manager</span></div>
+    <div class="team-card reveal" data-delay="300"><div class="team-card__wrap"><img src="images/team-member-ravi.jpg" alt="Mr Rajesh Yadav"><div class="team-overlay">"Happy clients are our greatest achievement."</div></div><h4>Mr Rajesh Yadav</h4><span>Customer Relations</span></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="about-cta">
+  <div class="about-cta__inner">
+    <div><h2>Ready to Transform<br><em>Your Space?</em></h2><p>Get a free, no-obligation estimate from Hyderabad's most trusted painting team.</p></div>
+    <div class="about-cta__btns"><a href="contact.html" class="btn-gold">GET FREE ESTIMATE</a><a href="tel:+918919603964" class="btn-outline-white">📞 CALL US NOW</a></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__wrap">
+    <div class="footer__col"><div class="footer__logo">Painting Wall <em>painters</em></div><h4>Professional Hyderabad City Painters</h4><p>Quality painting services in Hyderabad and beyond.</p></div>
+    <div class="footer__col"><h3>Contact Info</h3><ul><li>📍 Lal Bazar, Tirumalagiri, Secunderabad</li><li>📞 <a href="tel:+918919603964" style="color:inherit">+91 8919603964</a> / <a href="tel:+917379213964" style="color:inherit">+91 7379213964</a></li><li>✉ <a href="mailto:ay0863944@gmail.com" style="color:inherit">ay0863944@gmail.com</a></li></ul><div class="social-icons"><a href="https://m.facebook.com/profile.php?id=100068672161995" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/ay0863944" target="_blank" rel="noopener" aria-label="Instagram">in</a><a href="https://www.youtube.com/@AnoopYadav-f2b" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://in.linkedin.com/in/anoop-yadav-0892983b4" target="_blank" rel="noopener" aria-label="LinkedIn">Li</a><a href="https://wa.me/917379213964" target="_blank" rel="noopener" aria-label="WhatsApp" style="background:#25d366">W</a></div></div>
+    <div class="footer__col"><h3>Services</h3><ul><li><a href="service.html">Interior Painting</a></li><li><a href="service.html">Exterior Painting</a></li><li><a href="service.html">Commercial</a></li><li><a href="service.html">Wallpapering</a></li></ul></div>
+    <div class="footer__col"><h3>Quick Links</h3><ul><li><a href="about.html">About</a></li><li><a href="location.html">Locations</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="footer__bottom">&copy; 2026 Painting Wall Painters. All rights reserved.</div>
+</footer>
+<button class="btt">↑</button>
+<script src="shared.js"></script>
+<script>
+// Timeline reveal
+const tlObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');tlObs.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.tl-item').forEach(el=>tlObs.observe(el));
+</script>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/917379213964?text=Hi%20Painting%20Wall%2C%20I%20need%20a%20free%20estimate%20for%20painting%20services."
+   class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp us" title="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 0C5.373 0 0 5.373 0 12c0 2.117.554 4.105 1.523 5.827L0 24l6.338-1.507A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zm.001 21.818a9.823 9.823 0 01-5.002-1.366l-.359-.214-3.762.894.954-3.668-.233-.376A9.821 9.821 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+</a>
+<style>
+.wa-float{position:fixed;bottom:85px;right:28px;z-index:998;width:52px;height:52px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s,box-shadow .3s;text-decoration:none}
+.wa-float:hover{transform:scale(1.12);box-shadow:0 6px 28px rgba(37,211,102,.55)}
+</style>
+</body></html>

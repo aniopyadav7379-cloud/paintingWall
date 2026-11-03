@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painting Wall Painters – Hyderabad's Best Painters</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ── HOME-SPECIFIC ─────────────────────────── */
+
+/* HERO */
+.hero{height:88vh;min-height:520px;background:url('images/painter-interior-work.webp')center/cover no-repeat;position:relative;display:flex;align-items:center}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(6,41,61,.88)0%,rgba(6,41,61,.48)100%)}
+.hero__inner{position:relative;z-index:1;padding:0 8%;color:#fff}
+.hero__tags{display:flex;gap:24px;margin-bottom:22px}
+.hero__tags span{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-family:var(--font-d);font-size:clamp(42px,6vw,74px);line-height:1.08;margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero__sub{font-size:17px;max-width:480px;color:rgba(255,255,255,.82);border-left:4px solid var(--gold);padding-left:18px;line-height:1.75;margin-bottom:36px}
+.hero__actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.hero__phone{font-size:17px;color:#fff;font-weight:600}
+
+/* FLOATING STATS */
+.hero-stats{display:flex;gap:0;background:var(--navy);position:relative;z-index:2}
+.hs-item{flex:1;text-align:center;padding:26px 20px;border-right:1px solid rgba(255,255,255,.08)}
+.hs-item:last-child{border-right:none}
+.hs-num{font-family:var(--font-d);font-size:36px;font-weight:800;color:var(--gold);display:block;line-height:1}
+.hs-label{font-size:12px;color:rgba(255,255,255,.55);letter-spacing:.8px;text-transform:uppercase;margin-top:6px}
+
+/* WHY US */
+.why{display:flex;gap:72px;padding:96px 8%;align-items:center;background:#fff}
+.why__imgs{flex:1;position:relative;min-height:460px}
+.why__img-main{width:78%;height:440px;object-fit:cover;box-shadow:10px 10px 0 var(--gold)}
+.why__img-sm{position:absolute;bottom:-28px;right:0;width:42%;height:175px;object-fit:cover;border:5px solid #fff;box-shadow:var(--shadow-lg)}
+.why__content{flex:1}
+.why__content h2{font-family:var(--font-d);font-size:38px;color:var(--dark);margin-bottom:26px;line-height:1.25}
+.why__feature{display:flex;gap:18px;margin-bottom:28px}
+.why__icon{width:50px;height:50px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;border-radius:4px;flex-shrink:0}
+.why__feature h3{font-size:16px;font-weight:700;color:var(--dark);margin-bottom:7px}
+.why__feature p{font-size:14px;color:var(--muted);line-height:1.65}
+
+/* SERVICES PREVIEW */
+.services-preview{padding:96px 8%;background:var(--off)}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:44px}
+.srv-card{background:#fff;border-radius:3px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.srv-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.srv-card img{width:100%;height:210px;object-fit:cover}
+.srv-card__body{padding:24px 22px}
+.srv-card__body h3{font-family:var(--font-d);font-size:20px;color:var(--dark);margin-bottom:10px}
+.srv-card__body p{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:18px}
+.srv-more{text-align:center}
+
+/* PROCESS */
+.process{padding:96px 8%;background:#fff;text-align:center}
+.process__steps{display:flex;gap:0;justify-content:center;margin-top:56px;flex-wrap:wrap}
+.process__step{flex:1;min-width:220px;max-width:300px;padding:48px 28px 36px;position:relative;background:var(--cream);border-radius:3px;margin:0 10px}
+.process__step:not(:last-child)::after{content:'→';position:absolute;right:-22px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--gold);font-weight:700}
+.ribbon{position:absolute;top:18px;left:-36px;background:var(--blue);color:#fff;padding:7px 54px;transform:rotate(-45deg);font-size:10px;font-weight:700;letter-spacing:1px}
+.step-icon{font-size:40px;margin-bottom:18px}
+.process__step h3{font-family:var(--font-d);font-size:20px;color:var(--dark);margin-bottom:10px}
+.process__step p{font-size:14px;color:var(--muted);line-height:1.65}
+
+/* CTA DARK */
+.cta-dark{background:#052c3f;padding:90px 8%;display:flex;justify-content:space-between;align-items:center;gap:48px;flex-wrap:wrap}
+.cta-dark h2{font-family:var(--font-d);font-size:40px;color:#fff;max-width:560px;line-height:1.3}
+.cta-dark h2 em{font-style:italic;color:var(--gold)}
+.cta-dark__right{display:flex;flex-direction:column;gap:20px}
+.contact-box{display:flex;align-items:center;gap:18px;background:var(--bright);padding:20px 28px;border:2px solid var(--gold);border-radius:3px}
+.contact-box img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.contact-box p{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:4px}
+.contact-box h3{font-family:var(--font-d);color:var(--gold);font-size:20px}
+
+/* TESTIMONIALS */
+.testimonials{padding:96px 8%;background:var(--cream);text-align:center}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:0}
+.testi-card{background:#fff;padding:36px 30px;border-top:3px solid var(--gold);border-radius:3px;text-align:left;box-shadow:var(--shadow);transition:transform .3s}
+.testi-card:hover{transform:translateY(-4px)}
+.stars{color:var(--gold);font-size:18px;letter-spacing:2px;margin-bottom:16px}
+.testi-card p{font-size:14px;color:var(--muted);line-height:1.75;font-style:italic;margin-bottom:24px}
+.testi-author{display:flex;align-items:center;gap:14px}
+.testi-author img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.testi-author strong{display:block;font-size:15px;color:var(--dark);margin-bottom:2px}
+.testi-author span{font-size:12px;color:var(--muted)}
+
+/* BLOG PREVIEW */
+.blog-preview{padding:96px 8%;background:#fff}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:40px}
+.blog-card{background:var(--off);border-radius:3px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s}
+.blog-card:hover{transform:translateY(-6px)}
+.blog-card img{width:100%;height:190px;object-fit:cover}
+.blog-card__body{padding:22px 20px}
+.blog-date{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.5px;margin-bottom:10px}
+.blog-card__body h3{font-family:var(--font-d);font-size:18px;color:var(--dark);margin-bottom:10px;line-height:1.35}
+.blog-card__body p{font-size:14px;color:var(--muted);line-height:1.65}
+.blog-more{text-align:center}
+
+@media(max-width:900px){
+  .why{flex-direction:column}.why__imgs{width:100%;min-height:300px}
+  .srv-grid,.testi-grid,.blog-grid{grid-template-columns:1fr}
+  .process__steps{flex-direction:column;align-items:center}
+  .process__step:not(:last-child)::after{display:none}
+  .cta-dark{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<div class="top-hdr">
+  <div class="top-hdr__left">
+    <span>📞 <a href="tel:+918919603964" style="color:inherit">+91 8919603964</a> / <a href="tel:+917379213964" style="color:inherit">7379213964</a></span>
+    <span>✉ ay0863944@gmail.com</span>
+  </div>
+  <div class="site-logo">Painting Wall <em>painters</em></div>
+  <a href="contact.html" class="btn-teal">GET FREE ESTIMATE</a>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="active">HOME</a>
+  <a href="about.html">ABOUT</a>
+  <a href="service.html">SERVICES ▾</a>
+  <a href="location.html">LOCATIONS ▾</a>
+  <a href="blog.html">BLOG</a>
+  <a href="contact.html" class="nav-cta">FREE ESTIMATE</a>
+  <button class="hamburger">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__tags">
+      <span>■ PROFESSIONAL</span>
+      <span>■ METICULOUS</span>
+      <span>■ RESPONSIVE</span>
+    </div>
+    <h1>Hyderabad City's<br><em>Best Painters</em></h1>
+    <p class="hero__sub">Experience the finest professional residential and commercial painting services in Hyderabad. Quality you can see. Service you can trust.</p>
+    <div class="hero__actions">
+      <a href="contact.html" class="btn-teal">GET A FREE ESTIMATE</a>
+      <span class="hero__phone">📞 <a href="tel:+918919603964" style="color:#fff">+91 8919603964</a> / <a href="tel:+917379213964" style="color:#fff">7379213964</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="hero-stats">
+  <div class="hs-item"><span class="hs-num" data-count="350" data-suffix="+">0+</span><div class="hs-label">Projects Done</div></div>
+  <div class="hs-item"><span class="hs-num" data-count="12" data-suffix="+">0+</span><div class="hs-label">Years Experience</div></div>
+  <div class="hs-item"><span class="hs-num" data-count="98" data-suffix="%">0%</span><div class="hs-label">Satisfaction Rate</div></div>
+  <div class="hs-item"><span class="hs-num" data-count="40" data-suffix="+">0+</span><div class="hs-label">Expert Painters</div></div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<section class="why">
+  <div class="why__imgs">
+    <img src="images/team-painters-working.webp" alt="Team" class="why__img-main reveal">
+    <img src="images/painter-interior-work.webp" alt="Work" class="why__img-sm reveal" data-delay="150">
+  </div>
+  <div class="why__content">
+    <div class="sec-label"><span class="lsq"></span>WHY CHOOSE US</div>
+    <h2 class="reveal">Customer-focused painters<br>who <em>truly care.</em></h2>
+    <div class="divline"><span></span><span class="di">🖌</span><span></span></div>
+    <div class="why__feature reveal" data-delay="0">
+      <div class="why__icon">⭐</div>
+      <div><h3>Rated 5-Star by Our Clients</h3><p>Our perfect ratings speak volumes. Every review celebrates our unwavering commitment to quality craftsmanship.</p></div>
+    </div>
+    <div class="why__feature reveal" data-delay="100">
+      <div class="why__icon">💬</div>
+      <div><h3>Honest Transparent Pricing</h3><p>Detailed upfront estimates with zero hidden fees. You'll always know exactly what you're paying for.</p></div>
+    </div>
+    <div class="why__feature reveal" data-delay="200">
+      <div class="why__icon">✔</div>
+      <div><h3>100% Satisfaction Guarantee</h3><p>Your happiness is our mission. We back every service with a complete satisfaction guarantee.</p></div>
+    </div>
+    <a href="contact.html" class="btn-gold">GET A FREE ESTIMATE</a>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="services-preview">
+  <div class="sec-label c"><span class="lsq"></span>OUR SERVICES</div>
+  <h2 class="sec-title c">The Quality You Expect,<br>The Services You Deserve</h2>
+  <div class="divline c"><span></span><span class="di">🖌</span><span></span></div>
+  <div class="srv-grid">
+    <div class="srv-card reveal" data-delay="0">
+      <img src="images/painter-exterior-taping.webp" alt="Interior">
+      <div class="srv-card__body"><h3>Interior Painting</h3><p>Revitalize your interiors with expert painting, bringing new life and vibrancy to every room.</p><a href="service.html" class="btn-outline-dark">View Details</a></div>
+    </div>
+    <div class="srv-card reveal" data-delay="100">
+      <img src="images/house-exterior-modern.webp" alt="Exterior">
+      <div class="srv-card__body"><h3>Exterior Painting</h3><p>Boost curb appeal and protect your property with our skilled exterior painting services.</p><a href="service.html" class="btn-outline-dark">View Details</a></div>
+    </div>
+    <div class="srv-card reveal" data-delay="200">
+      <img src="images/commercial-building-paint.webp" alt="Commercial">
+      <div class="srv-card__body"><h3>Commercial Painting</h3><p>Enhance your business appeal with professional painting tailored for impact and durability.</p><a href="service.html" class="btn-outline-dark">View Details</a></div>
+    </div>
+  </div>
+  <div class="srv-more"><a href="service.html" class="btn-teal">VIEW ALL SERVICES</a></div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="sec-label c"><span class="lsq"></span>OUR PROCESS</div>
+  <h2 class="sec-title c">How It Works</h2>
+  <div class="divline c"><span></span><span class="di">🖌</span><span></span></div>
+  <p style="max-width:640px;margin:0 auto 0;color:var(--muted);font-size:15px;line-height:1.75">Getting started is easy — just give us a call or fill out a quick form. We'll handle everything else.</p>
+  <div class="process__steps">
+    <div class="process__step reveal" data-delay="0"><div class="ribbon">STEP 1</div><div class="step-icon">📄</div><h3>Contact Us</h3><p>Reach us online or by phone and tell us about your project.</p></div>
+    <div class="process__step reveal" data-delay="120"><div class="ribbon">STEP 2</div><div class="step-icon">🧮</div><h3>Free Estimate</h3><p>Receive a detailed, transparent estimate tailored to your needs.</p></div>
+    <div class="process__step reveal" data-delay="240"><div class="ribbon">STEP 3</div><div class="step-icon">📅</div><h3>Schedule</h3><p>Pick a date and let our expert team transform your space.</p></div>
+  </div>
+</section>
+
+<!-- CTA DARK -->
+<section class="cta-dark">
+  <h2>Hire professional Hyderabad painters at prices that <em>make sense.</em></h2>
+  <div class="cta-dark__right">
+    <div class="contact-box">
+      <!--<img src="images/team-member-ravi.jpg" alt="">-->
+      <div><p>GOT QUESTIONS?</p><h3><a href="tel:+918919603964" style="color:var(--gold)">8919603964</a> / <a href="tel:+917379213964" style="color:var(--gold)">7379213964</a></h3></div>
+    </div>
+    <a href="contact.html" class="btn-teal">GET A FREE ESTIMATE</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="sec-label c"><span class="lsq"></span>TESTIMONIALS</div>
+  <h2 class="sec-title c">What Our Clients Say</h2>
+  <div class="divline c"><span></span><span class="di">🖌</span><span></span></div>
+  <div class="testi-grid">
+    <div class="testi-card reveal"><div class="stars">★★★★★</div><p>"Outstanding work. The team transformed our apartment in three days — spotless, punctual, and professional throughout."</p><div class="testi-author"><img src="images/team-member-ravi.jpg" alt=""><div><strong>Arjun M.</strong><span>Banjara Hills</span></div></div></div>
+    <div class="testi-card reveal" data-delay="100"><div class="stars">★★★★★</div><p>"Honest pricing, zero hidden charges. Ravi and his team gave us exactly what was quoted — and the finish looks amazing."</p><div class="testi-author"><img src="images/team-member-priya.jpg" alt=""><div><strong>Kavya S.</strong><span>Jubilee Hills</span></div></div></div>
+    <div class="testi-card reveal" data-delay="200"><div class="stars">★★★★★</div><p>"Hired them for a 4-floor office renovation. Completed ahead of schedule and the quality is exceptional. Highly recommend!"</p><div class="testi-author"><img src="images/team-member-suresh.jpg" alt=""><div><strong>Rahul T.</strong><span>Secunderabad</span></div></div></div>
+  </div>
+</section>
+
+<!-- BLOG PREVIEW -->
+<section class="blog-preview">
+  <div class="sec-label c"><span class="lsq"></span>OUR BLOG</div>
+  <h2 class="sec-title c">Latest Posts</h2>
+  <div class="divline c"><span></span><span class="di">🖌</span><span></span></div>
+  <div class="blog-grid">
+    <div class="blog-card reveal"><img src="images/painter-interior-work.webp" alt=""><div class="blog-card__body"><p class="blog-date">January 22, 2026</p><h3>How to Avoid Roller Lines When Painting</h3><p>The most common DIY mistake — and how our professionals avoid it every time.</p></div></div>
+    <div class="blog-card reveal" data-delay="100"><img src="images/painter-exterior-taping.webp" alt=""><div class="blog-card__body"><p class="blog-date">January 14, 2026</p><h3>Why Your Paint Is Peeling Off the Wall</h3><p>Moisture, poor prep, cheap paint — we break down the real causes and fixes.</p></div></div>
+    <div class="blog-card reveal" data-delay="200"><img src="images/house-exterior-colorful.webp" alt=""><div class="blog-card__body"><p class="blog-date">September 10, 2025</p><h3>Color Blocking to Make Small Rooms Feel Bigger</h3><p>Smart color strategies our designers use for compact apartments.</p></div></div>
+  </div>
+  <div class="blog-more"><a href="blog.html" class="btn-outline-dark">VIEW ALL POSTS</a></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__wrap">
+    <div class="footer__col"><div class="footer__logo">Painting Wall <em>painters</em></div><h4>Professional Hyderabad City Painters</h4><p>Painting Wall strives to provide the best painting services in Hyderabad and beyond.</p></div>
+    <div class="footer__col"><h3>Contact Info</h3><ul><li>📍 Lal Bazar, Tirumalagiri, Secunderabad</li><li>📞 <a href="tel:+918919603964" style="color:inherit">+91 8919603964</a> / <a href="tel:+917379213964" style="color:inherit">+91 7379213964</a></li><li>✉ <a href="mailto:ay0863944@gmail.com" style="color:inherit">ay0863944@gmail.com</a></li></ul><div class="social-icons"><a href="https://m.facebook.com/profile.php?id=100068672161995" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/ay0863944" target="_blank" rel="noopener" aria-label="Instagram">in</a><a href="https://www.youtube.com/@AnoopYadav-f2b" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://in.linkedin.com/in/anoop-yadav-0892983b4" target="_blank" rel="noopener" aria-label="LinkedIn">Li</a><a href="https://wa.me/917379213964" target="_blank" rel="noopener" aria-label="WhatsApp" style="background:#25d366">W</a></div></div>
+    <div class="footer__col"><h3>Services</h3><ul><li><a href="service.html">🎨 Interior Painting</a></li><li><a href="service.html">🎨 Exterior Painting</a></li><li><a href="service.html">🎨 Commercial Painting</a></li><li><a href="service.html">🎨 Wallpapering</a></li></ul></div>
+    <div class="footer__col"><h3>Quick Links</h3><ul><li><a href="about.html">About Us</a></li><li><a href="service.html">Services</a></li><li><a href="location.html">Locations</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="footer__bottom">&copy; 2026 Painting Wall Painters. All rights reserved.</div>
+</footer>
+<button class="btt">↑</button>
+<script src="shared.js"></script>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/917379213964?text=Hi%20Painting%20Wall%2C%20I%20need%20a%20free%20estimate%20for%20painting%20services."
+   class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp us" title="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 0C5.373 0 0 5.373 0 12c0 2.117.554 4.105 1.523 5.827L0 24l6.338-1.507A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zm.001 21.818a9.823 9.823 0 01-5.002-1.366l-.359-.214-3.762.894.954-3.668-.233-.376A9.821 9.821 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+</a>
+<style>
+.wa-float{position:fixed;bottom:85px;right:28px;z-index:998;width:52px;height:52px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s,box-shadow .3s;text-decoration:none}
+.wa-float:hover{transform:scale(1.12);box-shadow:0 6px 28px rgba(37,211,102,.55)}
+</style>
+</body></html>

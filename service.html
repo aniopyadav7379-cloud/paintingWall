@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services – Painting Wall Painters</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* SERVICE TABS */
+.srv-tabs{padding:72px 8%;background:#fff}
+.tab-nav{display:flex;gap:0;border-bottom:2px solid var(--off);margin-bottom:64px;overflow-x:auto;flex-wrap:nowrap}
+.tab-btn{background:none;border:none;padding:16px 28px;font-family:var(--font-b);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;transition:color .25s,border-color .25s}
+.tab-btn:hover{color:var(--dark)}
+.tab-btn.active{color:var(--dark);border-bottom-color:var(--gold)}
+.tab-panel{display:none}
+.tab-panel.active{display:flex;gap:72px;align-items:center;flex-wrap:wrap}
+.tab-panel__img{flex:1;min-width:280px}
+.tab-panel__img img{width:100%;height:420px;object-fit:cover;box-shadow:10px 10px 0 var(--gold)}
+.tab-panel__content{flex:1;min-width:280px}
+.tab-panel__content h2{font-family:var(--font-d);font-size:36px;color:var(--dark);margin-bottom:18px}
+.tab-panel__content p{font-size:15px;color:var(--muted);line-height:1.78;margin-bottom:16px}
+.check-list li{position:relative;padding-left:34px;margin-bottom:12px;font-size:15px;color:#444}
+.check-list li::before{content:'✔';position:absolute;left:0;top:0;background:var(--blue);color:#fff;width:21px;height:21px;border-radius:50%;font-size:10px;display:flex;align-items:center;justify-content:center}
+
+/* ALL SERVICES GRID */
+.all-services{padding:0 8% 96px;background:#fff}
+.all-services h2{font-family:var(--font-d);font-size:34px;color:var(--dark);margin-bottom:36px}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.srv-card{background:var(--off);border-radius:3px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s;cursor:pointer}
+.srv-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg)}
+.srv-card img{width:100%;height:200px;object-fit:cover}
+.srv-card__body{padding:24px 22px}
+.srv-tag{display:inline-block;background:var(--gold);color:#000;font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:2px;margin-bottom:10px}
+.srv-card__body h3{font-family:var(--font-d);font-size:20px;color:var(--dark);margin-bottom:10px}
+.srv-card__body p{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:16px}
+
+/* PROCESS */
+.process{padding:96px 8%;background:var(--cream);text-align:center}
+.process-steps{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:54px}
+.pstep{background:#fff;padding:46px 28px 36px;flex:1;min-width:220px;max-width:280px;border-radius:3px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.pstep-ribbon{position:absolute;top:16px;left:-38px;background:var(--blue);color:#fff;padding:7px 52px;transform:rotate(-45deg);font-size:10px;font-weight:700;letter-spacing:1px}
+.pstep-icon{font-size:38px;margin-bottom:18px}
+.pstep h3{font-family:var(--font-d);font-size:19px;color:var(--dark);margin-bottom:10px}
+.pstep p{font-size:14px;color:var(--muted);line-height:1.65}
+
+/* PRICING */
+.pricing{padding:96px 8%;background:#fff}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.price-card{border:2px solid var(--off);border-radius:4px;padding:44px 32px;text-align:center;transition:border-color .3s,box-shadow .3s,transform .3s}
+.price-card:hover,.price-card.popular{border-color:var(--gold);box-shadow:var(--shadow-lg);transform:translateY(-6px)}
+.price-card.popular{position:relative}
+.popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-size:11px;font-weight:700;letter-spacing:1px;padding:4px 18px;border-radius:20px;text-transform:uppercase;white-space:nowrap}
+.price-icon{font-size:36px;margin-bottom:16px}
+.price-card h3{font-family:var(--font-d);font-size:22px;color:var(--dark);margin-bottom:6px}
+.price-card .price{font-family:var(--font-d);font-size:42px;font-weight:800;color:var(--blue);margin:16px 0}
+.price-card .price small{font-size:16px;color:var(--muted);font-family:var(--font-b);font-weight:400}
+.price-card ul{text-align:left;margin:20px 0 28px}
+.price-card ul li{font-size:14px;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--off);display:flex;gap:10px;align-items:flex-start}
+.price-card ul li::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0}
+
+/* FAQ */
+.faq{padding:96px 8%;background:var(--cream)}
+.faq-list{max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid #ddd;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:22px 0;font-family:var(--font-b);font-size:16px;font-weight:600;color:var(--dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q span.arrow{font-size:20px;color:var(--gold);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-q span.arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.faq-a p{font-size:15px;color:var(--muted);line-height:1.75;padding-bottom:20px}
+
+@media(max-width:900px){
+  .tab-panel.active{flex-direction:column}
+  .srv-grid,.pricing-grid{grid-template-columns:1fr}
+  .process-steps{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+<div class="top-hdr">
+  <div class="top-hdr__left"><span>📞 <a href="tel:+918919603964" style="color:inherit">+91 8919603964</a> / <a href="tel:+917379213964" style="color:inherit">7379213964</a></span><span>✉ ay0863944@gmail.com</span></div>
+  <div class="site-logo">Painting Wall <em>painters</em></div>
+  <a href="contact.html" class="btn-teal">GET FREE ESTIMATE</a>
+</div>
+<nav class="navbar">
+  <a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="service.html">SERVICES ▾</a><a href="location.html">LOCATIONS ▾</a><a href="blog.html">BLOG</a>
+  <a href="contact.html" class="nav-cta">FREE ESTIMATE</a><button class="hamburger">☰</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero__bc"><a href="index.html"></a><span></span><span></span></div>
+  <h1>Painting Services <em>You Can Trust</em></h1>
+  <p>From single rooms to entire commercial buildings — expert painting, transparent pricing, guaranteed results.</p>
+</section>
+
+<!-- SERVICE TABS -->
+<section class="srv-tabs">
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="interior">Interior Painting</button>
+    <button class="tab-btn" data-tab="exterior">Exterior Painting</button>
+    <button class="tab-btn" data-tab="commercial">Commercial</button>
+    <button class="tab-btn" data-tab="apartment">Apartment</button>
+    <button class="tab-btn" data-tab="wallpaper">Wallpapering</button>
+    <button class="tab-btn" data-tab="office">Office Painting</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-interior">
+    <div class="tab-panel__img"><img src="images/painter-exterior-taping.webp" alt="Interior"></div>
+    <div class="tab-panel__content">
+      <div class="sec-label"><span class="lsq"></span>INTERIOR PAINTING</div>
+      <h2>Revitalize Every Room in Your Home</h2>
+      <p>Our interior painting service transforms your living spaces with precision, clean lines, and colours that breathe life into your home. We protect your furniture, prep surfaces thoroughly, and clean up completely.</p>
+      <ul class="check-list" style="margin:20px 0 28px"><li>Full surface prep &amp; priming included</li><li>Premium low-VOC paints available</li><li>Ceilings, walls, trims &amp; feature walls</li><li>Minimal disruption to your daily life</li><li>Fully insured team</li></ul>
+      <a href="contact.html" class="btn-gold">GET A FREE QUOTE</a>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-exterior">
+    <div class="tab-panel__img"><img src="images/house-exterior-modern.webp" alt="Exterior"></div>
+    <div class="tab-panel__content">
+      <div class="sec-label"><span class="lsq"></span>EXTERIOR PAINTING</div>
+      <h2>Boost Curb Appeal &amp; Protect Your Property</h2>
+      <p>Weather-resistant paints, thorough surface preparation, and expert application — our exterior painting stands up to Hyderabad's climate while keeping your property looking immaculate year-round.</p>
+      <ul class="check-list" style="margin:20px 0 28px"><li>Weather-resistant premium paints</li><li>Pressure washing &amp; surface prep</li><li>Crack filling &amp; waterproofing</li><li>Doors, windows &amp; fascia painting</li><li>Long-lasting warranty available</li></ul>
+      <a href="contact.html" class="btn-gold">GET A FREE QUOTE</a>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-commercial">
+    <div class="tab-panel__img"><img src="images/commercial-building-paint.webp" alt="Commercial"></div>
+    <div class="tab-panel__content">
+      <div class="sec-label"><span class="lsq"></span>COMMERCIAL PAINTING</div>
+      <h2>Professional Painting for Business Spaces</h2>
+      <p>We understand that your business can't stop for a paint job. Our commercial team works around your schedule — evenings, weekends, or phased sections — delivering impactful results on time.</p>
+      <ul class="check-list" style="margin:20px 0 28px"><li>After-hours &amp; weekend scheduling</li><li>Retail, hospitality &amp; industrial spaces</li><li>Brand-colour matching available</li><li>Large-scale project management</li><li>Dedicated project coordinator</li></ul>
+      <a href="contact.html" class="btn-gold">GET A FREE QUOTE</a>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-apartment">
+    <div class="tab-panel__img"><img src="images/house-exterior-indian.webp" alt="Apartment"></div>
+    <div class="tab-panel__content">
+      <div class="sec-label"><span class="lsq"></span>APARTMENT PAINTING</div>
+      <h2>Urban Living, Elevated</h2>
+      <p>Compact spaces demand precision. Our apartment painting service is designed for urban living — fast, efficient, and beautifully executed whether it's a 1-BHK or a luxury penthouse.</p>
+      <ul class="check-list" style="margin:20px 0 28px"><li>Move-in / move-out painting packages</li><li>Quick turnaround — typically 1–3 days</li><li>Full furniture &amp; floor protection</li><li>Touch-up service available</li><li>Competitive flat-rate pricing</li></ul>
+      <a href="contact.html" class="btn-gold">GET A FREE QUOTE</a>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-wallpaper">
+    <div class="tab-panel__img"><img src="images/house-exterior-colorful.webp" alt="Wallpaper"></div>
+    <div class="tab-panel__content">
+      <div class="sec-label"><span class="lsq"></span>WALLPAPERING</div>
+      <h2>Statement Walls That Tell Your Story</h2>
+      <p>From classic textures to bold statement murals, our wallpapering experts handle sourcing, hanging, and seam alignment with meticulous care. The result is seamless and stunning.</p>
+      <ul class="check-list" style="margin:20px 0 28px"><li>Supply &amp; install or install-only</li><li>Vinyl, fabric, grasscloth &amp; more</li><li>Precise pattern alignment</li><li>Old wallpaper removal included</li><li>Feature walls &amp; full-room service</li></ul>
+      <a href="contact.html" class="btn-gold">GET A FREE QUOTE</a>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-office">
+    <div class="tab-panel__img"><img src="images/house-exterior-luxury.webp" alt="Office"></div>
+    <div class="tab-panel__content">
+      <div class="sec-label"><span class="lsq"></span>OFFICE PAINTING</div>
+      <h2>Inspire Productivity Through Design</h2>
+      <p>A well-painted office boosts morale and makes a powerful impression on clients. We create productive, inspiring workspaces — from open floors to executive suites.</p>
+      <ul class="check-list" style="margin:20px 0 28px"><li>Minimal business disruption</li><li>Colour psychology consultation</li><li>Accent walls &amp; zoning colour schemes</li><li>Reception, boardrooms &amp; common areas</li><li>Clean, dust-free process</li></ul>
+      <a href="contact.html" class="btn-gold">GET A FREE QUOTE</a>
+    </div>
+  </div>
+</section>
+
+<!-- ALL SERVICES -->
+<section class="all-services">
+  <div class="sec-label"><span class="lsq"></span>ALL SERVICES</div>
+  <h2>Everything We Offer</h2>
+  <div class="srv-grid">
+    <div class="srv-card reveal"><img src="images/painter-exterior-taping.webp" alt="Interior"><div class="srv-card__body"><span class="srv-tag">RESIDENTIAL</span><h3>Interior Painting</h3><p>Expert painting for every interior surface — walls, ceilings, trims, and feature walls.</p><a href="contact.html" class="btn-outline-dark">Get Quote</a></div></div>
+    <div class="srv-card reveal" data-delay="80"><img src="images/house-exterior-modern.webp" alt="Exterior"><div class="srv-card__body"><span class="srv-tag">RESIDENTIAL</span><h3>Exterior Painting</h3><p>Weather-resistant finishes that protect and beautify your property's exterior.</p><a href="contact.html" class="btn-outline-dark">Get Quote</a></div></div>
+    <div class="srv-card reveal" data-delay="160"><img src="images/commercial-building-paint.webp" alt="Commercial"><div class="srv-card__body"><span class="srv-tag">COMMERCIAL</span><h3>Commercial Painting</h3><p>Large-scale professional painting for retail, hospitality, and industrial spaces.</p><a href="contact.html" class="btn-outline-dark">Get Quote</a></div></div>
+    <div class="srv-card reveal" data-delay="0"><img src="images/house-exterior-indian.webp" alt="Apartment"><div class="srv-card__body"><span class="srv-tag">RESIDENTIAL</span><h3>Apartment Painting</h3><p>Fast, clean, and precise painting for apartments of any size.</p><a href="contact.html" class="btn-outline-dark">Get Quote</a></div></div>
+    <div class="srv-card reveal" data-delay="80"><img src="images/house-exterior-colorful.webp" alt="Wallpaper"><div class="srv-card__body"><span class="srv-tag">SPECIALTY</span><h3>Wallpapering</h3><p>Seamless wallpaper installation — supply &amp; fit, or fit-only on your materials.</p><a href="contact.html" class="btn-outline-dark">Get Quote</a></div></div>
+    <div class="srv-card reveal" data-delay="160"><img src="images/house-exterior-luxury.webp" alt="Office"><div class="srv-card__body"><span class="srv-tag">COMMERCIAL</span><h3>Office Painting</h3><p>Inspiring workspaces crafted with colour psychology and minimal downtime.</p><a href="contact.html" class="btn-outline-dark">Get Quote</a></div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="sec-label c"><span class="lsq"></span>OUR PROCESS</div>
+  <h2 class="sec-title c">How It Works</h2>
+  <div class="divline c"><span></span><span class="di">🖌</span><span></span></div>
+  <div class="process-steps">
+    <div class="pstep reveal"><div class="pstep-ribbon">STEP 1</div><div class="pstep-icon">📞</div><h3>Contact Us</h3><p>Call, text, or fill our online form. Tell us about your space and what you're looking to achieve.</p></div>
+    <div class="pstep reveal" data-delay="120"><div class="pstep-ribbon">STEP 2</div><div class="pstep-icon">📋</div><h3>Free Estimate</h3><p>We visit your site, assess the scope, and deliver a clear, itemised quote — no surprises.</p></div>
+    <div class="pstep reveal" data-delay="240"><div class="pstep-ribbon">STEP 3</div><div class="pstep-icon">🎨</div><h3>We Paint</h3><p>Our team arrives on the agreed date, preps the area, and delivers a flawless finish.</p></div>
+    <div class="pstep reveal" data-delay="360"><div class="pstep-ribbon">STEP 4</div><div class="pstep-icon">✅</div><h3>Walkthrough</h3><p>We do a final inspection with you. Only when you're 100% happy do we consider the job done.</p></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="sec-label c"><span class="lsq"></span>PRICING</div>
+  <h2 class="sec-title c">Simple, Transparent Pricing</h2>
+  <div class="divline c"><span></span><span class="di">🖌</span><span></span></div>
+  <div class="pricing-grid">
+    <div class="price-card reveal"><div class="price-icon">🏠</div><h3>Basic</h3><p style="font-size:14px;color:var(--muted)">1–2 rooms, single coat</p><div class="price">₹4,999<small>/room</small></div><ul><li>Wall painting only</li><li>Standard emulsion paint</li><li>Basic surface prep</li><li>1-month touch-up warranty</li></ul><a href="contact.html" class="btn-outline-dark">GET STARTED</a></div>
+    <div class="price-card popular reveal" data-delay="100"><div class="popular-badge">MOST POPULAR</div><div class="price-icon">⭐</div><h3>Premium</h3><p style="font-size:14px;color:var(--muted)">Full home, 2 coats</p><div class="price">₹8,999<small>/room</small></div><ul><li>Walls + ceilings + trims</li><li>Premium paint brand</li><li>Full surface prep &amp; priming</li><li>6-month warranty</li><li>Colour consultation included</li></ul><a href="contact.html" class="btn-gold">GET STARTED</a></div>
+    <div class="price-card reveal" data-delay="200"><div class="price-icon">🏢</div><h3>Commercial</h3><p style="font-size:14px;color:var(--muted)">Offices &amp; large spaces</p><div class="price">Custom</div><ul><li>Site assessment included</li><li>Brand-colour matching</li><li>After-hours scheduling</li><li>Dedicated coordinator</li><li>1-year warranty</li></ul><a href="contact.html" class="btn-outline-dark">GET A QUOTE</a></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="sec-label c"><span class="lsq"></span>FAQ</div>
+  <h2 class="sec-title c">Common Questions</h2>
+  <div class="divline c"><span></span><span class="di">🖌</span><span></span></div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q">How long does a typical room take to paint?<span class="arrow">+</span></button><div class="faq-a"><p>A standard bedroom typically takes 4–6 hours for two coats. Larger spaces, complex prep, or specialty finishes may take longer. We'll give you a realistic timeframe in our estimate.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Do I need to move my furniture?<span class="arrow">+</span></button><div class="faq-a"><p>We move and cover all furniture as part of our service. You don't need to do anything — we handle full protection of floors, fixtures, and furnishings.</p></div></div>
+    <div class="faq-item"><button class="faq-q">What paint brands do you use?<span class="arrow">+</span></button><div class="faq-a"><p>We work with Asian Paints, Berger, Dulux, and Nerolac. We can accommodate your brand preference, and always recommend based on surface type and durability needs.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Is your team background-checked?<span class="arrow">+</span></button><div class="faq-a"><p>Yes. All our painters are verified employees (not contractors), background-checked, and trained to our quality standards. You're always in safe hands.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Do you offer a warranty?<span class="arrow">+</span></button><div class="faq-a"><p>Yes — all our work comes with a minimum 1-month touch-up warranty. Premium packages include 6-month coverage. Commercial projects can be quoted with a 1-year warranty.</p></div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__wrap">
+    <div class="footer__col"><div class="footer__logo">Painting Wall <em>painters</em></div><h4>Professional Hyderabad City Painters</h4><p>Quality painting services in Hyderabad and beyond.</p></div>
+    <div class="footer__col"><h3>Contact Info</h3><ul><li>📍 Lal Bazar, Tirumalagiri, Secunderabad</li><li>📞 <a href="tel:+918919603964" style="color:inherit">+91 8919603964</a> / <a href="tel:+917379213964" style="color:inherit">+91 7379213964</a></li><li>✉ <a href="mailto:ay0863944@gmail.com" style="color:inherit">ay0863944@gmail.com</a></li></ul><div class="social-icons"><a href="https://m.facebook.com/profile.php?id=100068672161995" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/ay0863944" target="_blank" rel="noopener" aria-label="Instagram">in</a><a href="https://www.youtube.com/@AnoopYadav-f2b" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://in.linkedin.com/in/anoop-yadav-0892983b4" target="_blank" rel="noopener" aria-label="LinkedIn">Li</a><a href="https://wa.me/917379213964" target="_blank" rel="noopener" aria-label="WhatsApp" style="background:#25d366">W</a></div></div>
+    <div class="footer__col"><h3>Services</h3><ul><li>Interior Painting</li><li>Exterior Painting</li><li>Commercial Painting</li><li>Wallpapering</li><li>Office Painting</li></ul></div>
+    <div class="footer__col"><h3>Quick Links</h3><ul><li><a href="about.html">About</a></li><li><a href="location.html">Locations</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="footer__bottom">&copy; 2026 Painting Wall Painters. All rights reserved.</div>
+</footer>
+<button class="btt">↑</button>
+<script src="shared.js"></script>
+<script>
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight='0'});
+    if(!isOpen){item.classList.add('open');item.querySelector('.faq-a').style.maxHeight=item.querySelector('.faq-a').scrollHeight+'px'}
+  });
+});
+</script>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/917379213964?text=Hi%20Painting%20Wall%2C%20I%20need%20a%20free%20estimate%20for%20painting%20services."
+   class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp us" title="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 0C5.373 0 0 5.373 0 12c0 2.117.554 4.105 1.523 5.827L0 24l6.338-1.507A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zm.001 21.818a9.823 9.823 0 01-5.002-1.366l-.359-.214-3.762.894.954-3.668-.233-.376A9.821 9.821 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+</a>
+<style>
+.wa-float{position:fixed;bottom:85px;right:28px;z-index:998;width:52px;height:52px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s,box-shadow .3s;text-decoration:none}
+.wa-float:hover{transform:scale(1.12);box-shadow:0 6px 28px rgba(37,211,102,.55)}
+</style>
+</body></html>
